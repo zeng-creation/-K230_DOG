@@ -1,0 +1,41 @@
+# Keep command-line builds working before CCS refreshes its generated source list.
+ifeq ($(findstring boot_config.o,$(ORDERED_OBJS)),)
+OBJS += ./boot_config.o
+ORDERED_OBJS := ./boot_config.o $(ORDERED_OBJS)
+./boot_config.o: ./boot_config.c ./boot_config.h
+	"D:/TOOl/CCS/ccs/tools/compiler/ti-cgt-armllvm_4.0.4.LTS/bin/tiarmclang.exe" -c @"./device.opt" -march=thumbv6m -mcpu=cortex-m0plus -mthumb -O2 -I"C:/TI/mspm0_sdk_2_11_00_07/source/third_party/CMSIS/Core/Include" -I"C:/TI/mspm0_sdk_2_11_00_07/source" -I"." -o"$@" "$<"
+endif
+ifeq ($(findstring robot_app.o,$(ORDERED_OBJS)),)
+OBJS += ./robot_app.o
+ORDERED_OBJS := ./robot_app.o $(ORDERED_OBJS)
+endif
+./robot_app.o: ../../USER_H/robot_app.c ../../USER_H/robot_app.h ../../USER_H/SU_03T.h ../../USER_H/K230.h ../../USER_H/OLED.h ../../USER_H/AHT20.h ../../USER_H/WIFI.h ./ti_msp_dl_config.h
+	"D:/TOOl/CCS/ccs/tools/compiler/ti-cgt-armllvm_4.0.4.LTS/bin/tiarmclang.exe" -c @"./device.opt" -march=thumbv6m -mcpu=cortex-m0plus -mthumb -O2 -g -Wall -I"C:/TI/mspm0_sdk_2_11_00_07/source/third_party/CMSIS/Core/Include" -I"C:/TI/mspm0_sdk_2_11_00_07/source" -I"." -I"../../USER_H" -I".." -o"$@" "$<"
+ifeq ($(findstring aht20.o,$(ORDERED_OBJS)),)
+OBJS += ./aht20.o
+ORDERED_OBJS := ./aht20.o $(ORDERED_OBJS)
+endif
+ifeq ($(findstring SU_03T.o,$(ORDERED_OBJS)),)
+OBJS += ./SU_03T.o
+ORDERED_OBJS := ./SU_03T.o $(ORDERED_OBJS)
+endif
+./SU_03T.o: ../../USER_H/SU_03T.c ../../USER_H/SU_03T.h ../../USER_H/robot_app.h
+	"D:/TOOl/CCS/ccs/tools/compiler/ti-cgt-armllvm_4.0.4.LTS/bin/tiarmclang.exe" -c @"./device.opt" -march=thumbv6m -mcpu=cortex-m0plus -mthumb -O2 -g -Wall -I"C:/TI/mspm0_sdk_2_11_00_07/source/third_party/CMSIS/Core/Include" -I"C:/TI/mspm0_sdk_2_11_00_07/source" -I"." -I"../../USER_H" -o"$@" "$<"
+ifeq ($(findstring OLED.o,$(ORDERED_OBJS)),)
+OBJS += ./OLED.o
+ORDERED_OBJS := ./OLED.o $(ORDERED_OBJS)
+endif
+./OLED.o: ../../USER_H/OLED.c ../../USER_H/OLED.h ../../USER_H/oled_text.h ../../USER_H/AHT20.h ../../USER_H/robot_app.h ./ti_msp_dl_config.h
+	"D:/TOOl/CCS/ccs/tools/compiler/ti-cgt-armllvm_4.0.4.LTS/bin/tiarmclang.exe" -c @"./device.opt" -march=thumbv6m -mcpu=cortex-m0plus -mthumb -O2 -g -Wall -I"C:/TI/mspm0_sdk_2_11_00_07/source/third_party/CMSIS/Core/Include" -I"C:/TI/mspm0_sdk_2_11_00_07/source" -I"." -I"../../USER_H" -o"$@" "$<"
+ifeq ($(findstring K230.o,$(ORDERED_OBJS)),)
+OBJS += ./K230.o
+ORDERED_OBJS := ./K230.o $(ORDERED_OBJS)
+endif
+./K230.o: ../../USER_H/K230.c ../../USER_H/K230.h ../../USER_H/robot_app.h
+	"D:/TOOl/CCS/ccs/tools/compiler/ti-cgt-armllvm_4.0.4.LTS/bin/tiarmclang.exe" -c @"./device.opt" -march=thumbv6m -mcpu=cortex-m0plus -mthumb -O2 -g -Wall -I"C:/TI/mspm0_sdk_2_11_00_07/source/third_party/CMSIS/Core/Include" -I"C:/TI/mspm0_sdk_2_11_00_07/source" -I"." -I"../../USER_H" -o"$@" "$<"
+ifeq ($(findstring WIFI.o,$(ORDERED_OBJS)),)
+OBJS += ./WIFI.o
+ORDERED_OBJS := ./WIFI.o $(ORDERED_OBJS)
+endif
+./WIFI.o: ../../USER_H/WIFI.c ../../USER_H/WIFI.h ../../USER_H/robot_app.h
+	"D:/TOOl/CCS/ccs/tools/compiler/ti-cgt-armllvm_4.0.4.LTS/bin/tiarmclang.exe" -c @"./device.opt" -march=thumbv6m -mcpu=cortex-m0plus -mthumb -O2 -g -Wall -I"C:/TI/mspm0_sdk_2_11_00_07/source/third_party/CMSIS/Core/Include" -I"C:/TI/mspm0_sdk_2_11_00_07/source" -I"." -I"../../USER_H" -o"$@" "$<"
